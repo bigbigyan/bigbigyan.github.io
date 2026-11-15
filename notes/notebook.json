@@ -2,11 +2,18 @@
   "version": 1,
   "notes": [
     {
+      "id": "2198c023-e158-4f4e-adc5-fb409265bbad",
+      "title": "链表LinkedList",
+      "category": "代码-算法学习 / Python",
+      "body": "（元素，next指针）->（元素，next指针）->（元素，next指针）-> null\n\n力扣里面主要单端链表就够了（双端链表在元素前面还有上一个指针）\n\n特点：写的快，读的慢\n\n链表结构，一般力扣会给出来\n\n力扣 203、206\n\n## 创建元素\n\n```Python\nll = deque() #也是队列的创建方式\n```\n\n## 添加元素\n\n```Python\nll.append(1) # 元素 O(1)\nll.insert(2,99) # (索引，元素) O(N)\n```\n\n## 访问元素\n\n```Python\nelement = ll[2] # 索引 O(N)\n```\n\n## 查找元素\n\n```Python\nindex = ll.index(99) # 元素 O(N)\n```\n\n## 删除元素\n\n```Python\nll.remove(99) # 元素 O(N)\ndel ll[2] # 索引 O(N)\n```\n\n## 更新元素\n\n```Python\nll[2] = 88 # O(N)\n```\n\n## 链表的长度\n\n```Python\nlen(ll)\n```\n",
+      "updatedAt": "2026-11-15T07:03:38.034Z"
+    },
+    {
       "id": "0b1e5143-f247-4af3-a52a-e00c55d1c242",
       "title": "数组",
       "category": "代码-算法学习 / Python",
-      "body": "数组：连续的空间，存储一组相同类型的元素\n\n特点：适合读，不适合写\n\n## 创建数组\n\n```Python\na = []\n```\n\n## 添加元素\n\n```Python\na.append() #O(1)\na.insert(2,99) #(索引，数据) O(N)\n```\n\n## 访问元素\n\n```Python\ntemp = a[2] #O(1)\n```\n\n## 修改元素\n\n```Python\na[2] = 88 #O(1)\n```\n\n## 删除元素\n\n```Python\na.pop(1) #（索引）O(N)\na.pop() #O(1)\na.remove(88) #（数据）O(N)\n```\n\n## 遍历数组\n\n```Python\nfor i in a:\n  print(i)\n\nfor index, elemenet in enumerate(a):\n  print(\"index in\" , index, \"is\", element)\n\nfor i in range(0, len(a)):\n  print(\"index in\" , i, \"is\", a[1])\n```\n\n## 查找元素\n\n```Python\nindex = a.index(2) #（数据）O(N)\n```\n\n## 数组的长度\n\n```Python\nlen(a)\n```\n\n## 数组排序\n\n```Python\na.sort()\na.sort(reverse=True) #O(logN)\n```\n",
-      "updatedAt": "2026-11-14T14:24:13.822Z"
+      "body": "数组：连续的空间，存储一组相同类型的元素\n\n特点：适合读，不适合写\n\n力扣 485、283、27\n\n## 创建数组\n\n```Python\na = []\n```\n\n## 添加元素\n\n```Python\na.append() #O(1)\na.insert(2,99) #(索引，数据) O(N)\n```\n\n## 访问元素\n\n```Python\ntemp = a[2] #O(1)\n```\n\n## 修改元素\n\n```Python\na[2] = 88 #O(1)\n```\n\n## 删除元素\n\n```Python\na.pop(1) #（索引）O(N)\na.pop() #O(1)\na.remove(88) #（数据）O(N)\n```\n\n## 遍历数组\n\n```Python\nfor i in a:\n  print(i)\n\nfor index, elemenet in enumerate(a):\n  print(\"index in\" , index, \"is\", element)\n\nfor i in range(0, len(a)):\n  print(\"index in\" , i, \"is\", a[1])\n```\n\n## 查找元素\n\n```Python\nindex = a.index(2) #（数据）O(N)\n```\n\n## 数组的长度\n\n```Python\nlen(a)\n```\n\n## 数组排序\n\n```Python\na.sort()\na.sort(reverse=True) #O(logN)\n```\n",
+      "updatedAt": "2026-11-15T07:02:48.570Z"
     },
     {
       "id": "50f57b11-9b78-468b-95f0-6fe585f6bfa9",
