@@ -2,6 +2,13 @@
   "version": 1,
   "notes": [
     {
+      "id": "2ed05dd9-df10-49d4-96af-f07cab939b8e",
+      "title": "GitHub上传等操作",
+      "category": "无人船仿真系统 / marine-sim",
+      "body": "# 从 Mac 推送 marine-world-sim\n\n代码在 `309-tailscale` 的 `/home/ubuntu/marine-world-sim` 上修改和提交。你在 Mac 上取回已提交的分支，用已配置好的 `bigbigyan` 账号推送到 GitHub。个人 SSH 私钥保存在 Mac 上。\n\n## 1. 确认服务器上的分支已经提交\n\n如果同学已经提交，让对方告诉你服务器上的分支名，直接进入第 2 步。\n\n如果改动还没提交，在**服务器终端**执行下面两行，先确认当前分支和要提交的文件。\n\n```bash\ncd /home/ubuntu/marine-world-sim\ngit status --short --branch\n```\n\n这是共用工作目录。确认当前改动属于这次提交，并与正在用目录的人协调好，再切换分支。如果你从 `main` 开始，先新建一个分支，下面以 `update-simulation` 为例。如果已经在这次修改的分支上，从 `git add` 开始即可。\n\n```bash\ngit switch -c update-simulation\ngit add -- path/to/changed-file\ngit diff --cached\n```\n\n把 `path/to/changed-file` 换成实际文件路径。`git diff --cached` 会显示本次准备提交的改动。确认后执行下面的命令。\n\n```bash\ngit commit -m \"更新仿真代码\"\n```\n\n这个共用目录当前的默认提交署名是 `bigbigyan`。同学如果要用自己的署名，可以在自己的工作副本里提交，或者在提交时单独指定自己的姓名和邮箱。\n\n## 2. 在 Mac 上推送分支\n\n确认 Mac 已连接 Tailscale，打开 Mac 自带的**终端 App**，另开一个本地窗口。如果提示符显示 `ubuntu@ubuntu`，说明该窗口仍连着服务器。\n\n先在 Mac 终端列出服务器分支。\n\n```bash\ntransfer_repo=\"$HOME/Documents/Codex/2026-12-05/wei/work/marine-world-sim-transfer.git\"\ngit -C \"$transfer_repo\" ls-remote --heads server\n```\n\n列表中的 `refs/heads/update-simulation` 对应分支名 `update-simulation`。在**同一个 Mac 终端窗口**执行下面的命令，把第一行的分支名换成你要推送的实际分支名。\n\n```bash\npush_branch=\"update-simulation\"\ngit -C \"$transfer_repo\" fetch server \"refs/heads/$push_branch\" &&\ngit -C \"$transfer_repo\" push origin \"FETCH_HEAD:refs/heads/$push_branch\"\n```\n\n`fetch` 从 `309-tailscale` 取回这个分支的提交，成功后 `push` 把同名分支上传到 GitHub。看到 `[new branch]` 表示新分支已上传。再次推送同一分支时，Git 会显示分支更新，或者显示 `Everything up-to-date`。\n\n## 3. 在 GitHub 上开 Pull Request\n\n打开仓库，点击 **Compare & pull request**。将 **base** 设为 `main`，将 **compare** 设为刚推送的分支。检查 **Files changed**，再点击 **Create pull request**。 [打开 marine-world-sim 仓库](https://github.com/MAR-Lab-Zheng/marine-world-sim)\n\n## 常见问题\n\n| 终端提示 | 怎么处理 |\n| --- | --- |\n| `Could not resolve hostname` 或连接服务器超时 | 在 Mac 上检查 Tailscale 是否已连接，以及 `309-tailscale` 是否在线。 |\n| `couldn't find remote ref` 或分支列表里没有目标分支 | 核对服务器分支名，确认提交位于 `/home/ubuntu/marine-world-sim` 对应的分支。 |\n| `Permission denied (publickey)` | 看报错来自服务器还是 `git@github.com`。如果是 GitHub，在 Mac 上运行下方的认证检查。 |\n| `non-fast-forward` | GitHub 上的同名分支已经有其他提交。先和分支维护者同步改动，再推送。 |\n\n下面的命令可以在 Mac 上检查 GitHub SSH 认证。\n\n```bash\nssh -F \"$HOME/Documents/Codex/2026-12-05/wei/work/marine-world-sim-ssh.conf\" -T git@github.com\n```\n\n看到 `Hi bigbigyan!` 就表示 GitHub 已识别你的账号。\n",
+      "updatedAt": "2026-12-05T10:54:39.814Z"
+    },
+    {
       "id": "7e2e3329-dff5-478f-887c-844196111ee0",
       "title": "20261127 - 用xfeat代替sgbm",
       "category": "计算机视觉 / 波浪双目视觉",
